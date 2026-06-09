@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
+@theme {
+  /* Editorial palette — cream paper, deep ink, gold accent (oklch) */
+  --color-paper:      oklch(0.972 0.008 85);
+  --color-paper-2:    oklch(0.945 0.012 85);
+  --color-card:       oklch(0.99 0.006 85);
+  --color-ink:        oklch(0.24 0.025 260);
+  --color-ink-2:      oklch(0.40 0.02 260);
+  --color-muted:      oklch(0.52 0.018 260);
+  --color-line:       oklch(0.86 0.012 85);
+  --color-line-2:     oklch(0.78 0.014 85);
+  --color-gold:       oklch(0.62 0.10 70);
+  --color-gold-2:     oklch(0.55 0.11 65);
+
+  --font-display: var(--font-suez), serif;
+  --font-body:    var(--font-alef), system-ui, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+* { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: oklch(0.62 0.10 70 / 0.22); }
+
+/* Gold text-highlight (editorial mark) — not gradient text */
+.mark-gold {
+  box-shadow: inset 0 -0.28em 0 oklch(0.62 0.10 70 / 0.28);
+}
+
+/* Tabular numerals for countdown */
+.tnum { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
